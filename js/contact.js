@@ -1,0 +1,4 @@
+(()=>{const f=document.getElementById('cf'),s=document.getElementById('cs'),k=f.querySelector('button'),b=new URLSearchParams(location.search).get('blz');if(b&&/^\d{1,3}$/.test(b))f.bladzijde.value=b;
+f.addEventListener('submit',async e=>{e.preventDefault();k.disabled=true;s.textContent='Uw bericht wordt verstuurd …';const d=new FormData(f);if(!d.get('email'))d.delete('email');
+try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d}),j=await r.json();if(!r.ok||!j.success)throw 0;f.replaceChildren(Object.assign(document.createElement('p'),{className:'gelukt',textContent:'Dank u wel, uw bericht is verstuurd.'}));f.firstChild.setAttribute('role','status')}
+catch(x){s.textContent='Het versturen lukte niet. Probeer het straks opnieuw; uw tekst blijft staan.';k.disabled=false}})})();
