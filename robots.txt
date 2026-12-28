@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://geschiedenisvanmeer.be/sitemap.xml
