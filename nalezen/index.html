@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><title>Nalezen: Meir in de Kempen</title>
 <meta name="claude:search" content="Meir in de Kempen nalezen twijfels OCR controleren verbeteringen bladzijden scan 1912 Gratianus"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="../js/drempel.js"></script>
+<script src="../js/drempel.js?v=551733d6"></script>
 <style>
 @font-face{font-family:Literata;src:url(fonts/literata-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Old Standard";src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -36,12 +36,12 @@ p{margin:0 0 .8em;max-width:34em}
 .bewerk textarea{width:100%;border:2px solid var(--groen);border-radius:4px;background:var(--papier);padding:10px 12px;font:21px/1.4 Literata,Georgia,serif;margin:8px 0;resize:vertical}
 .groot{overflow-x:auto;border-radius:3px}.heel{width:100%;display:block;margin-bottom:18px;border-radius:3px}
 .onder{position:fixed;inset:auto 0 0;background:var(--zand);border-top:1px solid var(--lijn);z-index:5}.onder .w{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:12px}.onder span{font-size:18px;line-height:1.3}.onder .kn{border-color:var(--brem);flex:none}
-#uit textarea{width:100%;height:46vh;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--lijn);border-radius:4px;background:var(--waas);padding:12px;margin:10px 0 16px}
+#uit textarea{width:100%;height:36vh;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--lijn);border-radius:4px;background:var(--waas);padding:12px;margin:10px 0 16px}
 @media(max-width:640px){.start{grid-template-columns:minmax(0,1fr)}body{font-size:19px}.keuze .kn{flex:1 1 100%}.lees{font-size:18px}.blz{gap:8px;justify-content:space-between}.blz .kn{padding:6px 12px}.blz label{gap:6px}.blz input{width:4em;padding:0 4px}.onder .kn{padding-inline:16px}}
 </style></head><body>
 <header><div class="w"><h1>Meir in de Kempen, nalezen</h1><nav><a id="terug" href="../">Naar de site</a><button data-naar="twijfel">Twijfels</button><button data-naar="blad">Bladzijden</button></nav></div></header>
 <main class="w">
-<p id="geenscan" hidden style="font-weight:600;max-width:none">De stukjes scan en het delen werken pas als de beveiligde verbinding (https) van de site klaar is. Uw verbeteringen worden intussen op dit toestel bewaard.</p>
+<p id="geenscan" hidden style="font-weight:600;max-width:none">U bekijkt de onbeveiligde versie. Daar zijn de stukjes scan en het delen niet beschikbaar. <a id="veilig" href="https://geschiedenisvanmeer.be/nalezen/">Open de beveiligde versie</a>.</p>
 <section id="start"><h2 style="font-size:clamp(32px,6vw,46px)">Help mee het boek juist te krijgen</h2>
 <p style="margin-top:12px">De computer heeft de 335 bladzijden uitgetypt. Op sommige plaatsen is de druk vaag en is een kenner nodig.</p>
 <div class="start"><div><h2>Eerst de twijfels</h2><p><span id="nt">60</span> woorden en jaartallen waar wij niet zeker van zijn. Kijk naar het stukje van de bladzijde en kies wat er staat.</p><button class="kn ja" data-naar="twijfel">Begin met de twijfels</button></div>
@@ -50,14 +50,14 @@ p{margin:0 0 .8em;max-width:34em}
 <section id="twijfel" hidden></section><section id="blad" hidden></section><section id="uit" hidden></section><section id="koppel" hidden></section>
 </main>
 <div class="onder"><div class="w"><span id="stand" aria-live="polite">Nog geen verbeteringen</span><button class="kn ja" id="stuur">Doorsturen</button></div></div>
-<script src="../js/opslag.js"></script>
+<script src="../js/opslag.js?v=7c7cd87e"></script>
 <script>
 const $=s=>document.querySelector(s),el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==='on'?Object.entries(a.on).forEach(([n,f])=>e.addEventListener(n,f)):x in e&&x!=='style'?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k.filter(x=>x!=null));return e};
 let S={a:{},l:{},klaar:[],t:0,b:9,s:'start'},T=[],R=[],B={};
 const SLEUTEL='meir-nakijk-1',HF=[[9, "voorwoord"], [13, "verre-verleden"], [21, "voorname-familien"], [31, "kristendom-in-de-kempen"], [45, "abdij-van-sint-michiels"], [55, "parochie"], [139, "kerk"], [164, "pest-en-rosalia"], [178, "goorkerk"], [182, "armbestuur"], [187, "tienden"], [199, "leenroerig-stelsel"], [206, "gilden-en-vereenigingen"], [228, "handschriften"], [236, "petrus-faes"], [239, "oorlog"], [259, "wildert-en-bijgeloof"], [264, "naamverklaringen"], [270, "kasteel-maxburg"], [275, "gebouwen-en-hoeven"], [282, "michigan"], [292, "negentiende-eeuw"], [298, "onderwijs"], [311, "gemeentebestuur"], [329, "meir-op-onze-dagen"], [339, "slotwoord"]];
 function bewaar(){try{localStorage.setItem(SLEUTEL,JSON.stringify(S))}catch(e){}Opslag.wijzig(S);stand()}
 let DEEL='los';
-function stand(){const n=Object.values(S.a).filter(x=>x.n).length+Object.keys(S.l).length,k=Object.keys(S.a).length;const w=n?n+(n===1?' verbetering':' verbeteringen'):k?'Alles klopt tot nu toe':'Nog geen verbeteringen';$('#stand').textContent=w+({goed:', bewaard en gedeeld',bezig:', wordt gedeeld …',fout:', nog niet gedeeld: geen verbinding',verlopen:', niet gedeeld: de GitHub-sleutel is vervallen',los:n?', enkel op dit toestel':''})[DEEL];$('#stuur').hidden=DEEL==='goed'||DEEL==='bezig'}
+function stand(){const n=Object.values(S.a).filter(x=>x.n).length+Object.keys(S.l).length,k=Object.keys(S.a).length;const w=n?n+(n===1?' verbetering':' verbeteringen'):k?'Alles klopt tot nu toe':'Nog geen verbeteringen';$('#stand').textContent=w+({goed:', bewaard en gedeeld',bezig:', wordt gedeeld …',fout:', nog niet gedeeld: geen verbinding',verlopen:', niet gedeeld: de GitHub-sleutel is vervallen',los:n?', enkel op dit toestel':''})[DEEL];$('#stuur').hidden=DEEL==='goed'||DEEL==='bezig'||S.s==='uit'}
 const SC={},scan=f=>SC[f]??=Opslag.scan('scan/'+f).then(u=>SC[f]=u).catch(e=>{delete SC[f];return''}),toonScan=(f,doe)=>{const x=scan(f);typeof x==='string'?doe(x):x.then(u=>u&&doe(u))};
 const sleutel=t=>`${t[0]+3}/${t[1]}/${t[2]}`;
 function terug(){const b=S.s==='twijfel'?(T[S.t]||[])[0]:S.b,h=S.s!=='start'&&HF.filter(x=>x[0]<=b).pop();$('#terug').href=h?`../${h[1]}.html#p${b}`:'../';$('#terug').textContent=h?'Naar de tekst':'Naar de site'}
@@ -94,7 +94,7 @@ function tekst(){const o=[],ok=[],x=[],blz=k=>+k.split('/')[0]-3;for(const t of 
 for(const k in S.l){const b=blz(k),i=k.split('/')[1],r=B[b]?.r.find(q=>String(q[0])===i);o.push([b,parseInt(i)||0,`${k}|*|${S.l[k]}   (blz. ${b}; was: ${r?r[4]:'?'})`])}
 o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return['Meir in de Kempen, verbeteringen',...o.map(q=>q[2]),ok.length?'\nKlopt: '+ok.join('; '):'',x.length?'Niet te lezen: '+x.join('; '):'',S.klaar.length?'Nagelezen bladzijden: '+[...S.klaar].sort((a,b)=>a-b).join(', '):''].filter(Boolean).join('\n')}
 function uit(){const H=$('#uit'),ta=el('textarea',{readOnly:true,value:tekst(),'aria-label':'Uw antwoorden'}),kn=el('button',{className:'kn ja',on:{async click(){try{await navigator.clipboard.writeText(ta.value);kn.textContent='Gekopieerd, nu plakken in een mail'}catch(e){ta.focus();ta.select();kn.textContent='Kopieer de aangeduide tekst'}}}},'Kopieer alles');
-const dl=navigator.share?el('button',{className:'kn ja',on:{click(){navigator.share({text:ta.value}).catch(()=>{})}}},'Verstuur'):null;if(dl)kn.className='kn';H.replaceChildren(el('h2',{style:'font-size:36px'},'Doorsturen'),el('p',{style:'margin-top:12px'},'Verstuur deze tekst per mail of WhatsApp. De cijfers vooraan tonen waar elke verbetering hoort; laat ze staan.'),ta,el('div',{className:'rij'},dl,kn,el('button',{className:'kn',on:{click(){toon('twijfel')}}},'Verder nalezen')))}
+const dl=navigator.share?el('button',{className:'kn ja',on:{click(){navigator.share({text:ta.value}).catch(()=>{})}}},'Verstuur'):null;if(dl)kn.className='kn';kn.id='kopie';H.replaceChildren(el('h2',{style:'font-size:36px'},'Doorsturen'),el('p',{style:'margin-top:12px'},'Verstuur deze tekst per mail of WhatsApp. De cijfers vooraan tonen waar elke verbetering hoort; laat ze staan.'),el('div',{className:'rij',style:'margin-bottom:6px'},dl,kn,el('button',{className:'kn stil',on:{click(){toon('twijfel')}}},'Verder nalezen')),ta)}
 function koppel(){const H=$('#koppel'),inp=el('input',{type:'password',placeholder:'github_pat_…','aria-label':'Sleutel van GitHub',autocomplete:'off',autocapitalize:'off',spellcheck:false}),uitl=el('p',{role:'status',style:'margin-top:14px;font-weight:600;min-height:1.5em'},Opslag.gekoppeld()?'Het delen staat aan.':''),kn=el('button',{className:'kn ja',on:{async click(){if(!inp.value.trim())return;kn.disabled=true;uitl.textContent='Even geduld …';try{await Opslag.koppel(inp.value);inp.value='';uitl.textContent='Gelukt. Verbeteringen worden nu vanzelf gedeeld, ook op de toestellen van anderen.'}catch(e){uitl.textContent=e.message&&!/fetch|network|load/i.test(e.message)?e.message:'Geen verbinding met GitHub. Probeer opnieuw.'}kn.disabled=false}}},'Koppel');
 const st=(...k)=>el('li',{style:'margin-bottom:.6em'},...k),b=t=>el('b',{},t);
 H.replaceChildren(el('h2',{style:'font-size:36px'},'Delen via GitHub'),el('p',{style:'margin-top:12px'},'Dit moet één keer gebeuren, door de eigenaar van de opslagplaats. Andere lezers hoeven niets te doen.'),el('ol',{style:'max-width:34em;padding-left:1.3em;margin:0 0 1em'},
