@@ -1,6 +1,6 @@
-// Gedeelde verbeteringen: elk toestel bewaart zijn eigen versleuteld bestand in de tak "werk" van de opslagplaats op GitHub.
+// Gedeelde verbeteringen: elk toestel bewaart zijn eigen versleuteld bestand in een aparte opslagplaats op GitHub, los van de site.
 window.Opslag=(()=>{
-const REPO='2654nvv7zr-cmd/geschiedenisvanmeer',TAK='werk',API=window.OPSLAG_API||'https://api.github.com/repos/'+REPO,RUW=window.OPSLAG_RUW||'https://raw.githubusercontent.com/'+REPO+'/'+TAK+'/',LS='meir-nakijk-1',LZ='meir-log-1',LB='meir-koppel-1';
+const REPO='2654nvv7zr-cmd/meer-nalezen',TAK='main',API=window.OPSLAG_API||'https://api.github.com/repos/'+REPO,RUW=window.OPSLAG_RUW||'https://raw.githubusercontent.com/'+REPO+'/'+TAK+'/',LS='meir-nakijk-1',LZ='meir-log-1',LB='meir-koppel-1';
 const lees=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},zet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let dev=lees('meir-toestel',null);if(!dev){dev=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>x.toString(16).padStart(2,'0')).join('');zet('meir-toestel',dev)}
 // log: sleutel -> [waarde of null, tijd]; sleutels: l/<regel>, a/<twijfel>, k/<bladzijde>
@@ -27,7 +27,7 @@ async function ronde(){if(bezig){plan(1500);return}if(!token){zeg('los');return}
   for(const d in andere)if(!L.some(f=>f.name===d+'.txt')){delete andere[d];nieuw=true}
   if(nieuw){zet('meir-andere',andere);const S=uit();vorig=plat(S);pas(S)}zeg('goed')}catch(e){zeg('fout')}finally{bezig=false;if(!document.hidden)plan(staat==='fout'?20000:45000)}}
 async function koppel(t){t=t.trim();const r=await api('',{},t);if(!r.ok)throw new Error('GitHub aanvaardt deze sleutel niet. Kijk of ze volledig gekopieerd is.');const o=await kijk('sleutel.txt',t),q=await schrijf('sleutel.txt',await dicht({t}),o?.sha,t);
-  if(!q.ok)throw new Error(q.status===404||q.status===403?'De sleutel mag niet schrijven in deze opslagplaats. Kies bij Repository access "geschiedenisvanmeer" en bij Contents "Read and write".':'GitHub gaf een fout ('+q.status+'). Probeer opnieuw.');token=t;zet(LB,await dicht({t}));vuil=Object.keys(Z).length>0;await ronde()}
+  if(!q.ok)throw new Error(q.status===404||q.status===403?'De sleutel mag niet schrijven in deze opslagplaats. Kies bij Repository access "meer-nalezen" en bij Contents "Read and write".':'GitHub gaf een fout ('+q.status+'). Probeer opnieuw.');token=t;zet(LB,await dicht({t}));vuil=Object.keys(Z).length>0;await ronde()}
 async function begin(o){await window.Drempel?.klaar;pas=o.pas||pas;meld=o.meld||meld;try{const r=await fetch(o.map+'verwerkt.json');if(r.ok)klaar=await r.json()}catch(e){}
   if(!Object.keys(Z).length){const S=lees(LS,null);if(S){vorig={};wijzig(S)}}
   const S=uit();vorig=plat(S);vuil=Object.keys(Z).length>0;
