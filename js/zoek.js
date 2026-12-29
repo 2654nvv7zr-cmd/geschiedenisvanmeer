@@ -7,7 +7,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 function knip(t){ // stukje rond de eerste treffer, met markering per woord
   const ws=t.split(' '),hit=ws.map(w=>{const v=vouw(w);return W.some(x=>v.includes(x))}),i=Math.max(0,hit.indexOf(true)),a=Math.max(0,i-14),b=Math.min(ws.length,i+26),p=document.createDocumentFragment();
   if(a)p.append('… ');for(let k=a;k<b;k++){p.append(hit[k]?el('mark','',ws[k]):ws[k],' ')}if(b<ws.length)p.append('…');return p}
-function toon(){for(const r of T.slice(n,n+30)){const li=el('li'),a=el('a','',CH[r[0]][1]+' ');a.href=CH[r[0]][0]+'.html#p'+r[1];a.append(el('small','','bladzijde '+r[1]));li.append(a,knip(r[2]));uit.append(li)}n+=30;meer.hidden=n>=T.length}
+function toon(){for(const r of T.slice(n,n+30)){const li=el('li'),a=el('a','',CH[r[0]][1]+' ');const nw=r[1]>1000;a.href=CH[r[0]][0]+'.html#'+(nw?'s'+(r[1]-1000):'p'+r[1]);a.append(el('small','',nw?'sinds 1912':'bladzijde '+r[1]));li.append(a,knip(r[2]));uit.append(li)}n+=30;meer.hidden=n>=T.length}
 async function zoek(s){
   uit.textContent='';n=0;meer.hidden=true;s=s.trim();if(!s){return}
   if(!D){stand.textContent='De tekst wordt geladen…';try{D=(await(await fetch('js/zoekindex.json')).json()).map(r=>[...r,vouw(r[2])])}catch(e){stand.textContent='De tekst kon niet geladen worden. Probeer het straks opnieuw.';return}}
