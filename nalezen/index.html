@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><title>Nalezen: Meir in de Kempen</title>
 <meta name="claude:search" content="Meir in de Kempen nalezen twijfels OCR controleren verbeteringen bladzijden scan 1912 Gratianus"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="../js/drempel.js?v=1d11625d"></script>
+<script src="../js/drempel.js?v=99ffc07c"></script>
 <style>
 @font-face{font-family:Literata;src:url(fonts/literata-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Old Standard";src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:only light;--papier:#fbf9f4;--inkt:#24231c;--grijs:#645b4b;--groen:#2b6347;--titel:#1f4433;--zand:#e8dfcd;--waas:#f1ebde;--lijn:#d6ccb7;--focus:#1f4433;--brem:#f3c22b}
+:root{color-scheme:only light;--papier:#fbf9f4;--inkt:#24231c;--grijs:#645b4b;--link:#1a1916;--titel:#161512;--zand:#e8dfcd;--waas:#f1ebde;--lijn:#d6ccb7;--focus:#161512;--brem:#f3c22b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;background:var(--papier);color:var(--inkt);font:20px/1.5 "Instrument Sans",system-ui,sans-serif;padding-bottom:110px;overflow-x:clip}
@@ -16,24 +16,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 .w{max-width:920px;margin:auto;padding-inline:max(18px,3vw)}
 header{background:var(--zand)}h1,h2{color:var(--titel)}header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 28px;padding-block:14px}
 header h1{font-size:24px}nav{display:flex;gap:8px 24px;flex-wrap:wrap}
-button.link{background:none;border:0;padding:10px 0;color:var(--groen);text-decoration:underline;text-underline-offset:4px;cursor:pointer}ol a{color:var(--groen)}nav a{color:var(--inkt);padding:10px 0;font-size:19px;text-underline-offset:4px}nav button{background:none;border:0;color:var(--inkt);padding:10px 0;cursor:pointer;font-size:19px}nav button[aria-current=true]{box-shadow:inset 0 -3px var(--groen)}
+button.link{background:none;border:0;padding:10px 0;color:var(--link);text-decoration:underline;text-underline-offset:4px;cursor:pointer}ol a{color:var(--link)}nav a{color:var(--inkt);padding:10px 0;font-size:19px;text-underline-offset:4px}nav button{background:none;border:0;color:var(--inkt);padding:10px 0;cursor:pointer;font-size:19px}nav button[aria-current=true]{box-shadow:inset 0 -3px var(--link)}
 main{padding-block:28px}
 p{margin:0 0 .8em;max-width:34em}
-.kn{min-height:58px;padding:10px 22px;border-radius:4px;border:2px solid var(--groen);background:var(--papier);cursor:pointer;font-weight:600;text-align:center;overflow-wrap:anywhere}
-.kn:hover{background:var(--waas)}.kn.ja{background:var(--brem);border-color:var(--brem);color:#24231c}.kn.stil{border-color:var(--lijn);font-weight:500}.kn[aria-pressed=true]{background:var(--groen);border-color:var(--groen);color:var(--papier)}
+.kn{min-height:58px;padding:10px 22px;border-radius:4px;border:2px solid var(--link);background:var(--papier);cursor:pointer;font-weight:600;text-align:center;overflow-wrap:anywhere}
+.kn:hover{background:var(--waas)}.kn.ja{background:var(--brem);border-color:var(--brem);color:#24231c}.kn.stil{border-color:var(--lijn);font-weight:500}.kn[aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--papier)}
 .rij{display:flex;flex-wrap:wrap;gap:12px}
 .start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:22px}.start h2{font-size:28px;margin-bottom:8px}.start p{color:var(--grijs)}
-.tel{display:flex;justify-content:space-between;gap:16px;color:var(--grijs);font-size:17px;margin-bottom:8px}.balk{height:6px;background:var(--lijn);margin-bottom:20px}.balk i{display:block;height:100%;background:var(--groen)}
+.tel{display:flex;justify-content:space-between;gap:16px;color:var(--grijs);font-size:17px;margin-bottom:8px}.balk{height:6px;background:var(--lijn);margin-bottom:20px}.balk i{display:block;height:100%;background:var(--link)}
 .raam{position:relative;overflow:hidden;background:#d4d4d4;border-radius:3px}.raam img{position:absolute;max-width:none;display:block}.raam b{position:absolute;border:3px solid var(--brem);border-radius:4px;box-shadow:0 0 0 1px #0004}
 .vraag{font:700 clamp(32px,6vw,46px)/1.15 "Old Standard",Georgia,serif;margin:22px 0 4px;overflow-wrap:anywhere}.zin{font:19px/1.45 Literata,Georgia,serif;color:var(--grijs);max-width:none;margin-bottom:20px}.zin mark{background:none;color:var(--inkt);font-weight:700;text-decoration:underline;text-decoration-color:var(--brem);text-decoration-thickness:3px;text-underline-offset:4px}
-.anders{display:flex;gap:12px;margin-top:14px}.anders input{flex:1;min-height:58px;border:2px solid var(--groen);border-radius:4px;background:var(--papier);padding:0 14px;font:22px Literata,serif}
-.blader{display:flex;justify-content:space-between;margin-top:28px;gap:12px}.blader button{background:none;border:0;color:var(--groen);text-decoration:underline;text-underline-offset:4px;padding:12px 0;cursor:pointer}
-.blz{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}.blz label{display:flex;align-items:center;gap:10px;font-weight:600}.blz input{width:5.2em;min-height:52px;border:2px solid var(--groen);border-radius:4px;background:var(--papier);padding:0 12px;text-align:center}.blz .kn{min-height:52px;padding:6px 18px}
+.anders{display:flex;gap:12px;margin-top:14px}.anders input{flex:1;min-height:58px;border:2px solid var(--link);border-radius:4px;background:var(--papier);padding:0 14px;font:22px Literata,serif}
+.blader{display:flex;justify-content:space-between;margin-top:28px;gap:12px}.blader button{background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:4px;padding:12px 0;cursor:pointer}
+.blz{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}.blz label{display:flex;align-items:center;gap:10px;font-weight:600}.blz input{width:5.2em;min-height:52px;border:2px solid var(--link);border-radius:4px;background:var(--papier);padding:0 12px;text-align:center}.blz .kn{min-height:52px;padding:6px 18px}
 .regels{list-style:none;margin:0;padding:0}.regels li{border-bottom:1px solid var(--lijn);padding:10px 0}
 .strook{width:100%;background-repeat:no-repeat;border-radius:2px}
 .lees{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 2px 6px;font:20px/1.4 Literata,Georgia,serif;cursor:pointer;min-height:44px}.lees:hover{background:var(--waas)}
-.fout .lees{background:var(--waas);font-weight:600}.fout .lees::after{content:"verbeterd";font:600 14px "Instrument Sans",sans-serif;color:var(--groen);margin-left:10px}
-.bewerk textarea{width:100%;border:2px solid var(--groen);border-radius:4px;background:var(--papier);padding:10px 12px;font:21px/1.4 Literata,Georgia,serif;margin:8px 0;resize:vertical}
+.fout .lees{background:var(--waas);font-weight:600}.fout .lees::after{content:"verbeterd";font:600 14px "Instrument Sans",sans-serif;color:var(--link);margin-left:10px}
+.bewerk textarea{width:100%;border:2px solid var(--link);border-radius:4px;background:var(--papier);padding:10px 12px;font:21px/1.4 Literata,Georgia,serif;margin:8px 0;resize:vertical}
 .groot{overflow-x:auto;border-radius:3px}.heel{width:100%;display:block;margin-bottom:18px;border-radius:3px}
 .onder{position:fixed;inset:auto 0 0;background:var(--zand);border-top:1px solid var(--lijn);z-index:5}.onder .w{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:12px}.onder span{font-size:18px;line-height:1.3}.onder .kn{border-color:var(--brem);flex:none}
 #uit textarea{width:100%;height:36vh;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--lijn);border-radius:4px;background:var(--waas);padding:12px;margin:10px 0 16px}
@@ -81,7 +81,7 @@ H.append(el('div',{className:'blader'},el('button',{style:S.t?'':'visibility:hid
 function blad(open){const H=$('#blad');H.replaceChildren();if(!R.length){H.append(el('p',{},'Even laden …'));return}
 const p=B[S.b]||R[0],naar=b=>{b=Math.max(R[0].b,Math.min(R[R.length-1].b,b|0));S.b=b;bewaar();blad();scrollTo(0,0);terug()};
 const inp=el('input',{type:'number',inputMode:'numeric',value:p.b,min:R[0].b,max:R[R.length-1].b,on:{change(){naar(+inp.value||p.b)}}}),knop=(d,t)=>el('button',{className:'kn',on:{click(){naar(p.b+d)}}},t);
-H.append(el('div',{className:'blz'},knop(-1,'Vorige'),el('label',{},'Blz.',inp),knop(1,'Volgende'),S.klaar.includes(p.b)?el('span',{style:'color:var(--groen);font-weight:600'},'Nagelezen'):null));
+H.append(el('div',{className:'blz'},knop(-1,'Vorige'),el('label',{},'Blz.',inp),knop(1,'Volgende'),S.klaar.includes(p.b)?el('span',{style:'color:var(--link);font-weight:600'},'Nagelezen'):null));
 if(p.r.some(r=>r[1]<0)){const d=el('div',{className:'heel',role:'img','aria-label':`Scan van bladzijde ${p.b}`});H.append(d);const s=d.clientWidth/p.w;d.style.cssText=`height:${p.h*s}px;background:0 ${-p.o*s}px/${p.s*s}px auto no-repeat`;toonScan(p.f,u=>d.style.backgroundImage=`url(${u})`)}
 const U=el('ol',{className:'regels'});H.append(U);const br=U.clientWidth,ps=p.r.filter(r=>r[1]>=0),pc=(k,q)=>{const v=ps.map(r=>r[k]).sort((a,b)=>a-b);return v[Math.round((v.length-1)*q)]??(k-2)*p.w},x0=Math.max(0,pc(2,.12)-16),x1=Math.min(p.w,pc(3,.85)+18);
 const strook=(r,b,h)=>{const s=b/(x1-x0),d=el('div',{className:'strook'});d.style.cssText=`width:${b}px;height:${h*s}px;background-size:${p.s*s}px auto;background-position:${-x0*s}px ${-(p.o+r[1]-h/2)*s}px`;toonScan(p.f,u=>d.style.backgroundImage=`url(${u})`);return d};
