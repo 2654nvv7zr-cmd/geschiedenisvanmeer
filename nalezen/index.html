@@ -48,8 +48,8 @@ body.wijd .w{max-width:1640px}body.wijd main{padding-block:14px 0}body.wijd head
 <p id="geenscan" hidden style="font-weight:600;max-width:none">U bekijkt de onbeveiligde versie. Daar zijn de stukjes scan en het delen niet beschikbaar. <a id="veilig" href="https://geschiedenisvanmeer.be/nalezen/">Open de beveiligde versie</a>.</p>
 <section id="start"><h2 style="font-size:clamp(32px,6vw,46px)">Help mee het boek juist te krijgen</h2>
 <p style="margin-top:12px">De computer heeft de 335 bladzijden uitgetypt. Op sommige plaatsen is de druk vaag en is een kenner nodig.</p>
-<div class="start"><div><h2>Eerst de twijfels</h2><p><span id="nt">60</span> woorden en jaartallen waar wij niet zeker van zijn. Kijk naar het stukje van de bladzijde en kies wat er staat.</p><button class="kn ja" data-naar="twijfel">Begin met de twijfels</button></div>
-<div><h2>Daarna een bladzijde</h2><p>Regel per regel: boven het boek, onder onze tekst. Tik op een regel om hem te verbeteren.</p><button class="kn" data-naar="blad">Lees een bladzijde na</button></div></div>
+<div class="start"><div><h2 id="th">Eerst de twijfels</h2><p id="tp"><span id="nt">60</span> woorden en jaartallen waar wij niet zeker van zijn. Kijk naar het stukje van de bladzijde en kies wat er staat.</p><button id="tk" class="kn ja" data-naar="twijfel">Begin met de twijfels</button></div>
+<div><h2 id="bh">Daarna een bladzijde</h2><p>Regel per regel: boven het boek, onder onze tekst. Tik op een regel om hem te verbeteren.</p><button id="bk" class="kn" data-naar="blad">Lees een bladzijde na</button></div></div>
 <div class="blz" style="margin-top:34px"><label>Uw voornaam <input id="naam" style="width:11em;text-align:left" autocomplete="given-name"></label></div><p style="color:var(--grijs)">Alles wordt vanzelf bewaard. Stoppen en later verdergaan kan altijd.</p><p><button class="link" data-naar="koppel">Delen via GitHub instellen</button></p></section>
 <section id="twijfel" hidden></section><section id="blad" hidden></section><section id="uit" hidden></section><section id="koppel" hidden></section>
 </main>
@@ -117,10 +117,11 @@ document.querySelectorAll('[data-naar]').forEach(b=>b.addEventListener('click',(
 let bw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==bw&&!document.activeElement?.matches('input,textarea')){bw=innerWidth;({twijfel,blad})[S.s]?.()}});
 function hekje(){const m=location.hash.match(/^#(blz|twijfel)=(\d+)/);if(m&&m[1]==='blz'){S.b=+m[2];S.s='blad'}else if(m){S.t=+m[2];S.s='twijfel'}else if(location.hash==='#twijfels')S.s='twijfel';else if(location.hash==='#koppel')S.s='koppel'}
 addEventListener('hashchange',()=>{if(R.length){hekje();toon(S.s)}});
-function neem(D){S.a=D.a;S.l=D.l;S.klaar=D.klaar;try{localStorage.setItem(SLEUTEL,JSON.stringify(S))}catch(e){}stand()}
+function start(){if(!T.length||!T.every(t=>S.a[sleutel(t)]))return;$('#th').textContent='De twijfels';$('#tp').textContent=`Alle ${T.length} twijfelwoorden zijn bekeken, dank u!`;$('#tk').textContent='Bekijk ze opnieuw';$('#tk').className='kn';$('#bh').textContent='Lees een bladzijde na';$('#bk').textContent='Kies een bladzijde';$('#bk').className='kn ja'}
+function neem(D){S.a=D.a;S.l=D.l;S.klaar=D.klaar;try{localStorage.setItem(SLEUTEL,JSON.stringify(S))}catch(e){}stand();start()}
 async function begin(){let o;try{o=JSON.parse(localStorage.getItem(SLEUTEL))}catch(e){}S={...S,...(o||{})};stand();
 try{$('#naam').value=JSON.parse(localStorage.getItem('meir-naam'))||''}catch(e){}$('#naam').addEventListener('change',e=>{try{localStorage.setItem('meir-naam',JSON.stringify(e.target.value.trim()))}catch(x){}});
 neem(await Opslag.begin({map:'',meld(s){DEEL=s;stand()},pas(D){neem(D);if(R.length&&!document.activeElement?.matches('input,textarea')&&!document.querySelector('.bewerk')){const y=scrollY;({twijfel,blad})[S.s]?.();scrollTo(0,y)}}}));
-try{[T,R]=await Promise.all(['twijfels.json','regels.json'].map(f=>fetch(f).then(r=>r.json())));for(const p of R)B[p.b]=p;hekje();$('#nt').textContent=T.length;toon(S.s)}catch(e){$('#start').append(el('p',{style:'font-weight:600'},'De bladzijden konden niet geladen worden. Herlaad de pagina.'))}}
+try{[T,R]=await Promise.all(['twijfels.json','regels.json'].map(f=>fetch(f).then(r=>r.json())));for(const p of R)B[p.b]=p;hekje();$('#nt').textContent=T.length;start();toon(S.s)}catch(e){$('#start').append(el('p',{style:'font-weight:600'},'De bladzijden konden niet geladen worden. Herlaad de pagina.'))}}
 $('#geenscan').hidden=!!(self.crypto&&crypto.subtle);begin();
 </script></body></html>
